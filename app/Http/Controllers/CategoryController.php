@@ -7,67 +7,48 @@ use Illuminate\Http\Request;
 
 class CategoryController extends Controller
 {
-    // READ: Menampilkan semua kategori
     public function index()
     {
         $categories = Category::all();
         return view('categories.index', compact('categories'));
     }
 
-    // CREATE: Form tambah kategori
     public function create()
     {
         return view('categories.create');
     }
 
-    // STORE: Simpan kategori baru
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'name' => 'required|max:255',
+            'name' => 'required|string|max:255',
         ]);
 
         Category::create($validated);
 
-        return redirect()->route('categories.index')
-            ->with('success', 'Kategori berhasil ditambahkan.');
+        return redirect()->route('categories.index')->with('success', 'Kategori berhasil ditambahkan.');
     }
 
-    // READ: Menampilkan detail kategori
-    public function show(string $id)
+    public function edit(Category $category)
     {
-        $category = Category::findOrFail($id);
-        return view('categories.show', compact('category'));
-    }
-
-    // UPDATE: Form edit kategori
-    public function edit(string $id)
-    {
-        $category = Category::findOrFail($id);
         return view('categories.edit', compact('category'));
     }
 
-    // UPDATE: Update kategori
-    public function update(Request $request, string $id)
+    public function update(Request $request, Category $category)
     {
         $validated = $request->validate([
-            'name' => 'required|max:255',
+            'name' => 'required|string|max:255',
         ]);
 
-        $category = Category::findOrFail($id);
         $category->update($validated);
 
-        return redirect()->route('categories.index')
-            ->with('success', 'Kategori berhasil diperbarui.');
+        return redirect()->route('categories.index')->with('success', 'Kategori berhasil diperbarui.');
     }
 
-    // DELETE: Hapus kategori
-    public function destroy(string $id)
+    public function destroy(Category $category)
     {
-        $category = Category::findOrFail($id);
         $category->delete();
 
-        return redirect()->route('categories.index')
-            ->with('success', 'Kategori berhasil dihapus.');
+        return redirect()->route('categories.index')->with('success', 'Kategori berhasil dihapus.');
     }
 }
